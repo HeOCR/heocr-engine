@@ -16,6 +16,7 @@ The weights are retained in private storage. This directory preserves the model 
 | R6 | Printed Hebrew recognition for Tesseract | [Card](r6/card_body.md) |
 | R7 | Printed Hebrew recognition for Tesseract | [Card](r7/card_body.md) |
 | R8b | Printed Hebrew recognition for Tesseract | [Card](r8b/card_body.md) |
+| orient-v1 | Upright or turned 180° for one line of text (page vote) | [Card](orient_v1/card_body.md) |
 
 Use a local authorized weight file to reproduce an experiment. The cards give the corresponding names and hashes. The code accepts user-supplied models.
 
