@@ -20,7 +20,7 @@ Lines were used as they are and turned by 180° after augmentation (blur, small 
   - Knesset documents (plenary protocols), which HeOCR uses for training only;
   - published Hebrew OCR training pairs (line images with their text) from the dataset [Rivok/tesseract-heb-rivok-v2-lines](https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines) by Rivok Labs, licensed CC BY-SA 4.0 (scans from Wikimedia Commons, public domain, with Hebrew Wikisource transcriptions), used for training only; credit: Rivok Labs, Hebrew Wikisource contributors, Wikimedia Commons;
   - HeOCR's own photographed and scanned pages;
-- crops of synthetic phone-photographed pages (open fonts; invented text and some lines from the sources above);
+- crops of synthetic phone-photographed pages (open fonts; invented text);
 - lines rendered with 69 open-licence fonts: Hebrew, Latin-only, digits-only and mixed lines, codes, money amounts, dates, brackets and quotes.
 
 No held-out test page and no partner document was used. `TRAINING_RECORD.json` lists the data files by sha256, the seed and the training arguments.

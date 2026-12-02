@@ -18,8 +18,7 @@ CC BY-SA 4.0, made from Wikimedia Commons scans (public domain) and Hebrew
 Wikisource transcriptions, used for training only (credit: Rivok Labs, Hebrew
 Wikisource contributors, Wikimedia Commons); HeOCR's own photographed and
 scanned pages;
-crops of synthetic phone-photographed pages (invented text and some lines from
-the sources above); and lines rendered with 69 open-licence fonts. The fonts
+crops of synthetic phone-photographed pages (invented text); and lines rendered with 69 open-licence fonts. The fonts
 are listed with their file names in TRAINING_RECORD.json; each keeps its own
 licence. The Latin words used in the synthetic lines come from a system word
 list. No held-out test page and no partner document was used.
