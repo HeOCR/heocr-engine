@@ -1,6 +1,6 @@
 # HeOCR line orientation v1: is this line of text upright or turned 180°?
 
-**Publication status.** Intended for HeOCR 0.4.0 as a small optional file. Weights are not stored in this repository (see `TRAINING_RECORD.json` for the hash and `NOTICE` for the licence).
+**Publication status.** Part of the `heocr` package from the release that first includes it; it is not published as a separate model. Weights are not stored in this repository (see `TRAINING_RECORD.json` for the hash and `NOTICE` for the licence).
 
 A very small neural network (about 63 thousand parameters, a 255 KB ONNX file) that looks at **one straightened line of printed text** and says whether it stands the right way up or is turned by 180° (on its head). A page is judged by a vote over a handful of its longest lines, so it works on curled pages and on tables as well as on plain paragraphs. It is meant to run before a reader, to decide whether a page photographed upside down must be turned.
 
