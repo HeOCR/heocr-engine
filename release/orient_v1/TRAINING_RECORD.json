@@ -1,0 +1,65 @@
+{
+ "schema": "heocr_line_orientation_training_run.v1",
+ "model": "orient-v1.onnx",
+ "model_sha256": "30fa4ea26ec2f50aee435c9ac90fb4d0ee349488d5e0e52d2be726ea16f96792",
+ "model_bytes": 255131,
+ "checkpoint_sha256": "c09cd27b6ad5d959557525fba67345c0630e4f3f236465ac3e3981ab6533e4d0",
+ "parameters": 63122,
+ "architecture": "4 conv blocks (16,32,48,64) with BatchNorm, two vertical rows kept, mean+max pooling over width, 2-layer head (train_orient.Net2)",
+ "input": "[batch,1,32,width] float32 = 1 - gray/255, width = round(aspect*32) in [8,512]",
+ "output": "[batch,2] logits, class 1 = turned by 180 degrees",
+ "seed": 20261203,
+ "samples": 2500000,
+ "batch": 256,
+ "optimizer": "AdamW lr 2e-3 weight decay 0.01, OneCycle (pct_start 0.05), label smoothing 0.02",
+ "generator_share": 0.35,
+ "command": "python train_orient.py --pack in --out out --work work --ladder 1000000,2500000 --tag or2 --w-gen 0.35",
+ "compute": "one RTX 4090 pod, 12 minutes; image ghcr.io/heocr/heocr-compute-train@sha256:ee7dfe23765c0716404b3b4016d517d38a6772894d4c99757eb8b5df25e22e09; run 20261202-192811-f4c3",
+ "data_files_sha256": {
+  "labels.jsonl (155,060 line rows)": "f31585706418d8f722da3eaade11a3416a5bce32f67bfc57bc22f4b50bd464ee",
+  "lines.tar": "da66faed53c25327874b7b74ecbdddc7f55a172b998772dbad6c779550547b2e",
+  "units.jsonl (44,688 units, input of the training-list check)": "5142780da72c34988ace1affffe9df7f19cbd10d225bf97eeae64644a6f60fe8",
+  "pool.txt (generator phrases)": "5747f2e7905d71b75c0f5b3ce5246ac63d4c24675ae6de2e211bd5bf1a300553",
+  "words.txt (Latin word list)": "a1f83a928c3202fef9c30a5af73aa46011703c2c57ba0e5939ca46dfba1ac94c",
+  "fonts.json": "c4216a701603d8daf20c657d26871b1eb65f8397c8a2943868ed4f6569d6e32f",
+  "fonts.tar": "5eaf842a6264c8098b5c63d69fe33a419bccdcf53aab549e54ecb3bab3d91c41",
+  "alphabet.json": "a10be341ce7cf58e6f26f38dce9ffa1b81f7bbd343d1d1f386599eddea28dc46",
+  "heldout.json (2,436 held-out line ids, never trained on)": "a676cbd23cab05d8bddf4bdfbe9e92b4e89096c7e2143ba3365c1010ec25e40d"
+ },
+ "training_list_check": {
+  "tool": "scripts/decontam/exclude_test_pages.py lines (heocr-restricted-eval, main 6ef3783 and later)",
+  "receipt_clean_json_sha256": "8505b27d9a440f12b8497cc732c71dbff1f1a0d2c10ab8998ac5b83b53f37da6",
+  "result": "TRAIN CLEAN kept 44688, dropped 0, tagged 10758",
+  "rights_hold": "v8, 27 held works, units naming a held work: 0",
+  "protected_captures_pinned": "the registered development, test and reserved-capture pins in force on that date (3 pins; the receipt shows each)"
+ },
+ "vote_rule": {
+  "lines": 6,
+  "clip": 6,
+  "turn_if": "S > 8 and at least 80% of the lines have z > 1",
+  "stand_if": "S < -8 and at least 80% have z < -1",
+  "else": "abstain"
+ },
+ "builder": "modern[claude/claude-code#shay-macbook-m4]@heocr/opensource",
+ "code_sha256_as_run": {
+  "train_orient.py": "0fc2217088344c8cfc39c618d49d52dced03c58d0e033dbc41dc779a0d6f7ef9",
+  "gen.py": "2301101246c6420ca672138044b0ffdba9ed3a889c1b8a6ced93e8ce598bb98b",
+  "gen2.py": "8b1ffed3ae56802725f18ba388b97d4ae6cdcb4e5f386a1c7f235249570b6a18",
+  "aug.py": "c48a1ca6a7f1653e7549000c880c42e1f06eb6e3c58c2895bcace2d9421e41a1",
+  "aug2.py": "d16a90b6689229c7ac72dcd39f06af1ff2011b371c591903ea605abf1e2f292c",
+  "orient_eval.py": "832c1702da7acaea3711db545df682f03c98ebbd311e57425e56948430bde168",
+  "orient_vote.py": "a77d51d26f683ebe86459a2564fb669724f1709493805a005068e462fbcac7c4",
+  "fonts_scan.py": "7828edc5658b5185d2684fafea6e08683759f15a4eb723ba9fb3eb767a36c44d"
+ },
+ "code_sha256_public_copy": {
+  "aug.py": "c48a1ca6a7f1653e7549000c880c42e1f06eb6e3c58c2895bcace2d9421e41a1",
+  "aug2.py": "d16a90b6689229c7ac72dcd39f06af1ff2011b371c591903ea605abf1e2f292c",
+  "fonts_scan.py": "6b6db659d97dab7bf22d5d2eea976697c8beda5b4b25cbcdf69b2dc9a1fa3f15",
+  "gen.py": "d1b2b80c5f69c385749cedcb051564095edf11bdfc2321bb9442b81cc518e071",
+  "gen2.py": "bce385544dd642f757a0888cc578f62eda4a3e85a63ba02270326f5fde3c5687",
+  "orient_eval.py": "832c1702da7acaea3711db545df682f03c98ebbd311e57425e56948430bde168",
+  "orient_vote.py": "a77d51d26f683ebe86459a2564fb669724f1709493805a005068e462fbcac7c4",
+  "train_orient.py": "0fc2217088344c8cfc39c618d49d52dced03c58d0e033dbc41dc779a0d6f7ef9"
+ },
+ "code_note": "The public copies differ from the files as run only in comments and in fonts_scan.py, which reads the names of fonts reserved for held-out tests from an environment variable instead of listing them."
+}
