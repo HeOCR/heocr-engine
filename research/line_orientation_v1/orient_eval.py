@@ -7,7 +7,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 H = Path(__file__).resolve().parent
-S3 = Path.home() / "temp/heocr/synthgen/phone-synth-20261202/heldout-fonts-300"
+import os
+S3 = Path(os.environ.get("HEOCR_SYNTH_HELDOUT", "synthetic-heldout-pages"))   # folder of held-out synthetic pages (crops/, labels/, units.jsonl); set HEOCR_SYNTH_HELDOUT
 HGT, MAXW = 32, 512
 
 

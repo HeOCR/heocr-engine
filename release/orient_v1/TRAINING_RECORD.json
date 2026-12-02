@@ -57,9 +57,9 @@
   "fonts_scan.py": "6b6db659d97dab7bf22d5d2eea976697c8beda5b4b25cbcdf69b2dc9a1fa3f15",
   "gen.py": "d1b2b80c5f69c385749cedcb051564095edf11bdfc2321bb9442b81cc518e071",
   "gen2.py": "bce385544dd642f757a0888cc578f62eda4a3e85a63ba02270326f5fde3c5687",
-  "orient_eval.py": "832c1702da7acaea3711db545df682f03c98ebbd311e57425e56948430bde168",
+  "orient_eval.py": "c9115ffaf372b568c2504544c0d12f9398f2c275ef3e4997fd12d0a61e0ba1be",
   "orient_vote.py": "a77d51d26f683ebe86459a2564fb669724f1709493805a005068e462fbcac7c4",
   "train_orient.py": "0fc2217088344c8cfc39c618d49d52dced03c58d0e033dbc41dc779a0d6f7ef9"
  },
- "code_note": "The public copies differ from the files as run only in comments and in fonts_scan.py, which reads the names of fonts reserved for held-out tests from an environment variable instead of listing them."
+ "code_note": "The public copies differ from the files as run only in comments, in fonts_scan.py (which reads the names of fonts reserved for held-out tests from an environment variable instead of listing them) and in orient_eval.py (which takes the folder of held-out synthetic pages from an environment variable)."
 }

@@ -14,11 +14,16 @@ A very small neural network (about 63 thousand parameters, a 255 KB ONNX file) t
 
 Lines were used as they are and turned by 180° after augmentation (blur, small size, low resolution, JPEG, shear, cropping, padding), so the labels cost nothing. The lines are:
 
-- real Hebrew line images from public-domain and openly licensed scans and from our own photographed and scanned printed pages (lines that passed HeOCR's training-list check: no line of a registered held-out test page, rights holds applied);
-- crops of synthetic phone-photographed pages (open fonts, invented text);
+- real Hebrew line images, in these groups (every line passed HeOCR's training-list check: no line of a registered held-out test page, rights holds applied):
+  - official gazette print (Israeli government publications) and other public-domain print;
+  - openly licensed documents, printed and photographed or scanned by HeOCR;
+  - Knesset documents (plenary protocols), which HeOCR uses for training only;
+  - published Hebrew OCR training pairs (line images with their text) from the RivoksLab project, used for training only; HeOCR does not state their licence here, see the publisher's terms;
+  - HeOCR's own photographed and scanned pages;
+- crops of synthetic phone-photographed pages (open fonts; invented text and some lines from the sources above);
 - lines rendered with 69 open-licence fonts: Hebrew, Latin-only, digits-only and mixed lines, codes, money amounts, dates, brackets and quotes.
 
-No held-out test page, no line from a development or evaluation set, and no partner document was used. `TRAINING_RECORD.json` lists the data files by sha256, the seed and the training arguments.
+No held-out test page and no partner document was used. `TRAINING_RECORD.json` lists the data files by sha256, the seed and the training arguments.
 
 ## Limits
 
